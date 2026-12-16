@@ -1,0 +1,12 @@
+cd 01-toolchain
+export PATH=$HOME/yocto-introduction-course/aarch64--glibc--stable-2024.05-1/bin:$PATH
+export CROSS_COMPILE=aarch64-linux-
+make clean
+make
+file hello libmessage.so
+"${CROSS_COMPILE}readelf" -h hello libmessage.so
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -d libmessage.so
+"${CROSS_COMPILE}readelf" -l hello
+"${CROSS_COMPILE}readelf" --dyn-syms -W hello
+"${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so
